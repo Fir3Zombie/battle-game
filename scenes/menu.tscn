@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cd2y4gtyrehri"]
+
+[ext_resource type="Script" uid="uid://b1k17c8mgfwbm" path="res://scenes/menu.gd" id="1_vjb58"]
+[ext_resource type="Texture2D" uid="uid://dhli6gudim7bq" path="res://art/stage designs/play_button.png" id="2_con2f"]
+
+[node name="menu" type="Node2D" unique_id=968212175]
+script = ExtResource("1_vjb58")
+
+[node name="PlayButton" type="Sprite2D" parent="." unique_id=1711599827]
+position = Vector2(624, 382)
+texture = ExtResource("2_con2f")
+
+[node name="Label" type="Label" parent="." unique_id=1794338509]
+offset_left = 216.0
+offset_right = 919.0
+offset_bottom = 137.0
+theme_override_colors/font_color = Color(0.7446525, 0.014116412, 3.85046e-07, 1)
+theme_override_font_sizes/font_size = 100
+text = "FIGHT MASTER"
+
+[node name="play_button" type="Button" parent="." unique_id=409104017]
+offset_left = 263.0
+offset_top = 198.0
+offset_right = 832.0
+offset_bottom = 454.0

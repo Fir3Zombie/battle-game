@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://d4rdjlxtskqr"]
+
+[ext_resource type="Script" uid="uid://cvrgr1s8cnh7o" path="res://scripts/player_2.gd" id="1_s551d"]
+[ext_resource type="Texture2D" uid="uid://t0b2iub77xmm" path="res://art/charecters/Planyer_2.png" id="2_s551d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s551d"]
+size = Vector2(126, 126)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yjax8"]
+radius = 103.11683
+
+[node name="Player_2" type="CharacterBody2D" unique_id=845995244]
+scale = Vector2(0.41265368, 0.42299357)
+script = ExtResource("1_s551d")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=263260878]
+position = Vector2(6.1189575, 8.101927)
+scale = Vector2(0.33897313, 0.33897316)
+texture = ExtResource("2_s551d")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1324434673]
+position = Vector2(1, -2)
+shape = SubResource("RectangleShape2D_s551d")
+
+[node name="attack_timer" type="Timer" parent="." unique_id=2074645601]
+wait_time = 0.3
+one_shot = true
+
+[node name="attack_cooldown" type="Timer" parent="." unique_id=194803451]
+wait_time = 0.15
+
+[node name="attack_area" type="Area2D" parent="." unique_id=1241307686]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="attack_area" unique_id=356626267]
+shape = SubResource("CircleShape2D_yjax8")
+
+[connection signal="timeout" from="attack_timer" to="." method="_on_attack_timer_timeout"]
+[connection signal="timeout" from="attack_cooldown" to="." method="_on_attack_cooldown_timeout"]
+[connection signal="body_entered" from="attack_area" to="." method="_on_attack_area_body_entered"]
+[connection signal="body_exited" from="attack_area" to="." method="_on_attack_area_body_exited"]

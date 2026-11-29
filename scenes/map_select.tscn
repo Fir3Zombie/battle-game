@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://b68eupnwhv1wx"]
+
+[ext_resource type="Script" uid="uid://x4g00mljxktn" path="res://scenes/map_select.gd" id="1_h1ldm"]
+[ext_resource type="Texture2D" uid="uid://c48pv2sxoqlox" path="res://scenes/ac71f20a-c787-4e67-96f5-b03754731534.png" id="2_nqqve"]
+[ext_resource type="Texture2D" uid="uid://ct8ndfwcs4k8h" path="res://art/stage designs/island background.png" id="3_5q6ap"]
+
+[node name="Map_select" type="Node2D" unique_id=1795224184]
+script = ExtResource("1_h1ldm")
+
+[node name="Construction" type="Sprite2D" parent="." unique_id=1593029319]
+position = Vector2(270, 180)
+scale = Vector2(0.33999997, 0.34)
+texture = ExtResource("2_nqqve")
+
+[node name="Polygon2D" type="Polygon2D" parent="Construction" unique_id=1064178679]
+z_index = -1
+position = Vector2(-791.1765, -529.41174)
+scale = Vector2(2.9411767, 2.9411764)
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(36, 32, 36, 324, 506, 324, 506, 32)
+
+[node name="Construction_button" type="Button" parent="." unique_id=1288538744]
+offset_left = 37.0
+offset_top = 32.0
+offset_right = 507.0
+offset_bottom = 324.0
+theme_override_font_sizes/font_size = 16
+keep_pressed_outside = true
+
+[node name="Label" type="Label" parent="." unique_id=1135393611]
+offset_left = 120.0
+offset_top = 30.0
+offset_right = 438.0
+offset_bottom = 72.0
+theme_override_colors/font_color = Color(0.7262233, 3.4172833e-06, 5.7756904e-07, 1)
+theme_override_font_sizes/font_size = 30
+text = "C O N S T R U C T I O N"
+autowrap_trim_flags = 0
+
+[node name="Island" type="Sprite2D" parent="." unique_id=1202771726]
+position = Vector2(818.5556, 193.75)
+scale = Vector2(0.20046295, 0.20046295)
+texture = ExtResource("3_5q6ap")
+
+[node name="Island_button" type="Button" parent="Island" unique_id=1806498675]
+anchors_preset = -1
+anchor_top = -0.13579096
+anchor_bottom = 2.0514593e-05
+offset_left = -1037.7649
+offset_top = -643.7397
+offset_right = 1050.0625
+offset_bottom = 653.3787
+scale = Vector2(0.9999115, 0.999849)
+theme_override_font_sizes/font_size = 16
+keep_pressed_outside = true
+metadata/_edit_use_anchors_ = true
+
+[node name="Polygon2D" type="Polygon2D" parent="Island" unique_id=1936294078]
+z_index = -1
+position = Vector2(-1203.7087, -784.97546)
+scale = Vector2(4.464901, 4.413924)
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(37.166443, -4.2482753, 36, 324, 506, 324, 506.00003, 177.55687, 506.99548, -4.2482753)

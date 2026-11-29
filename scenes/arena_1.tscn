@@ -1,0 +1,162 @@
+[gd_scene format=3 uid="uid://bo4tdf7u5vfav"]
+
+[ext_resource type="Script" uid="uid://c2ju8x1h67tp8" path="res://scripts/arena_1.gd" id="1_bjmih"]
+[ext_resource type="PackedScene" uid="uid://csgqo5d6cu0lf" path="res://scenes/Player_1.tscn" id="2_bjmih"]
+[ext_resource type="PackedScene" uid="uid://d4rdjlxtskqr" path="res://scenes/player_2.tscn" id="3_lpkxs"]
+[ext_resource type="Texture2D" uid="uid://bhyrp601qcrry" path="res://art/stage designs/platform.png" id="4_s2xxs"]
+[ext_resource type="Script" uid="uid://sue0lqa3ra70" path="res://scenes/score.gd" id="5_s2xxs"]
+[ext_resource type="Script" uid="uid://cswf75f2q1yqb" path="res://scripts/score.gd" id="6_oy6g2"]
+[ext_resource type="Texture2D" uid="uid://be2qiw7m7q6m7" path="res://art/stage designs/background.png" id="7_oy6g2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(1116, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
+size = Vector2(2450.0562, 179.7338)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d0u6y"]
+size = Vector2(1939.234, 153.44946)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3gngh"]
+size = Vector2(2883.1064, 222.03235)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fcnqv"]
+size = Vector2(1560.8467, 160.54456)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7numd"]
+size = Vector2(38, 275)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p1u0y"]
+size = Vector2(32, 200)
+
+[node name="Arena_1" type="Node2D" unique_id=1516381113]
+position = Vector2(593, 256)
+script = ExtResource("1_bjmih")
+
+[node name="Player_1" parent="." unique_id=845995244 instance=ExtResource("2_bjmih")]
+position = Vector2(-137, 16)
+scale = Vector2(0.18363674, 0.18823813)
+
+[node name="Player_2" parent="." unique_id=856169693 instance=ExtResource("3_lpkxs")]
+position = Vector2(134, 16)
+scale = Vector2(0.1839015, 0.18850955)
+
+[node name="floor_collision" type="StaticBody2D" parent="." unique_id=207780487]
+position = Vector2(-459.99997, 368)
+scale = Vector2(0.21142377, 0.21142377)
+
+[node name="Icon3" type="Sprite2D" parent="floor_collision" unique_id=410273544]
+position = Vector2(241.22151, -960.1569)
+scale = Vector2(1.0371153, 0.3722557)
+texture = ExtResource("4_s2xxs")
+
+[node name="Icon4" type="Sprite2D" parent="floor_collision" unique_id=1208649984]
+position = Vector2(3866.6418, -877.3848)
+scale = Vector2(1.288388, 0.32846114)
+texture = ExtResource("4_s2xxs")
+
+[node name="Icon5" type="Sprite2D" parent="floor_collision" unique_id=1463180181]
+position = Vector2(2289.241, -1476.2633)
+scale = Vector2(1.9362769, 0.4894754)
+texture = ExtResource("4_s2xxs")
+
+[node name="Icon6" type="Sprite2D" parent="floor_collision" unique_id=648409600]
+position = Vector2(4830.0234, -2344.715)
+rotation = -1.5707964
+scale = Vector2(0.8805797, 0.38367096)
+texture = ExtResource("4_s2xxs")
+
+[node name="Icon7" type="Sprite2D" parent="floor_collision" unique_id=468196203]
+position = Vector2(-587.1344, -2530.091)
+rotation = -1.5707964
+scale = Vector2(0.6394597, 0.34694108)
+texture = ExtResource("4_s2xxs")
+
+[node name="Icon2" type="Sprite2D" parent="floor_collision" unique_id=2016047262]
+position = Vector2(2369.648, -276.69547)
+scale = Vector2(1.6061738, 0.3897734)
+texture = ExtResource("4_s2xxs")
+
+[node name="Icon" type="Sprite2D" parent="floor_collision" unique_id=1489225187]
+position = Vector2(7.0946007, 4.7298183)
+scale = Vector2(0.7513543, 0.2802865)
+texture = ExtResource("4_s2xxs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="floor_collision" unique_id=111655393]
+position = Vector2(-36, 0)
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="floor_collision" unique_id=797883049]
+position = Vector2(2293.9707, -283.79028)
+scale = Vector2(0.9999997, 0.99999976)
+shape = SubResource("RectangleShape2D_57qmd")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="floor_collision" unique_id=83434535]
+position = Vector2(3774.4097, -883.4321)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_d0u6y")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="floor_collision" unique_id=642210584]
+position = Vector2(2172.0425, -1478.2089)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_3gngh")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="floor_collision" unique_id=1589404124]
+position = Vector2(198.65283, -965.02124)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_fcnqv")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="floor_collision" unique_id=614248412]
+position = Vector2(4819.7036, -2301.0657)
+scale = Vector2(4.729837, 4.729837)
+shape = SubResource("RectangleShape2D_7numd")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="floor_collision" unique_id=1648183694]
+position = Vector2(-591.2298, -2483.1643)
+scale = Vector2(4.729837, 4.729837)
+shape = SubResource("RectangleShape2D_p1u0y")
+
+[node name="death_area" type="Area2D" parent="." unique_id=799059563]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="death_area" unique_id=98512293]
+polygon = PackedVector2Array(578, -256, 578, 20, 939, 23, 943, 752, -1004, 747, -995, -259, -569, -257, -568, -521, 578, -518, 578, -256, 1771, -286, 1708, -1276, 596, -1240, -743, -1258, -1718, -1232, -2125, -1239, -2037, 440, -2066, 1040, -2059, 1846, 1808, 1801, 1801, 1135, 1814, 855, 1796, 120, 1768, -285, 847, -273, 712, -237)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=121594385]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1439342160]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="P2_score" type="Label" parent="CanvasLayer/Control" unique_id=1214916413]
+layout_mode = 0
+offset_left = 646.0
+offset_right = 1131.0
+offset_bottom = 86.0
+theme_override_colors/font_color = Color(0.6784314, 0, 0, 1)
+theme_override_font_sizes/font_size = 62
+text = "Player 2 score: 0"
+script = ExtResource("5_s2xxs")
+
+[node name="P1_score" type="Label" parent="CanvasLayer/Control" unique_id=666571382]
+layout_mode = 0
+offset_left = 24.0
+offset_right = 209.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(3.3691526e-07, 0.24573734, 0.6545468, 1)
+theme_override_font_sizes/font_size = 62
+text = "Player 1 score: 0"
+script = ExtResource("6_oy6g2")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1915339889]
+z_index = -2
+position = Vector2(-12.333305, 75.250015)
+scale = Vector2(0.6032408, 0.6032408)
+texture = ExtResource("7_oy6g2")
+
+[connection signal="body_entered" from="death_area" to="." method="_on_death_area_body_entered"]
+[connection signal="body_entered" from="death_area" to="CanvasLayer/Control/P2_score" method="_on_death_area_body_entered"]
+[connection signal="body_entered" from="death_area" to="CanvasLayer/Control/P1_score" method="_on_death_area_body_entered"]
+[connection signal="body_exited" from="death_area" to="." method="_on_death_area_body_exited"]
