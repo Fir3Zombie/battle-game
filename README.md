@@ -2,6 +2,8 @@ Player_1 (blue player)
 W,A,D movement
 D to dash attack
 Player1 appearance:
+
+
 <img width="398" height="476" alt="image" src="https://github.com/user-attachments/assets/3c672fa3-030b-42b0-b033-8b2da5334865" />
 
 Player_2 (red player)
@@ -9,6 +11,8 @@ up arrow, left arrow, right arrow
 down arrow to attack
 player 2 health and score is red
 player 2 appearance: 
+
+
 <img width="620" height="479" alt="image" src="https://github.com/user-attachments/assets/f832dbc4-7a68-4864-af82-47190894c071" />
 
 all assets and code where made by me
