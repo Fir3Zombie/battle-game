@@ -25,6 +25,12 @@ var has_hit_this_dash := false
 
 
 func _physics_process(delta: float) -> void:
+	pass
+	#if Global.game_pause == true:
+		#velocity = Vector2.ZERO
+	
+	
+	
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta

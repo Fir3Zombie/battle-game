@@ -1,147 +1,239 @@
 extends CharacterBody2D
 
+@export var is_player2 : bool = false
+@export var max_run_speed := 420.0
+@export var move_speed := 2400.0
+@export var jump_velocity := 600.0
+@export var friction := 1.15
+@export var air_friction := 1.02
+@export var dash_duration := 0.18
+@export var gravity := 1000.0
+@export var base_knockback := 50.0
+@export var base_knockback_up := 15.0
+@export var dash_speed := 850.0
+@export var boost := 500.0
+@export var max_jumps := 2
 
-const SPEED := 300.0
-const JUMP_VELOCITY := -400.0
-const double_tap_time  := 0.3
-const DASH_SPEED := 1100.0
-const DASH_DURATION := 0.09
-const DASH_COOLDOWN := 0.6
-const KNOCKBACK := 650.0
+@onready var cooldown_timer := $"attack_cooldown"
+@onready var anim_timer := $"anim_reset"
+@onready var hit_stun := $"hit_stun"
+@onready var sprite1 : AnimatedSprite2D = $Node2D/P1
+@onready var sprite2 : AnimatedSprite2D = $Node2D/P2
 
-var double_jump := true
-var direction := -1
-var in_attack_area := false
-var last_press_time := 0.0
-var last_tap_direction := 0
+var sprite : AnimatedSprite2D
+var damage := 0
+var direction := 1
+var target_player : CharacterBody2D
+
+var jumps_remaining := 2
+var _prev_jump_key_pressed := false
+var _has_hit_this_dash := false
+
+var can_move := true
+var can_attack := true
 var is_dashing := false
-var knockback_time_left := 0.0
+var dash_timer := 0.0
 
-var dash_time_left := 0.0
-var dash_cooldown_left := 0.0
-var has_hit_this_dash := false
 
-@onready var attack_timer := $attack_timer
-@onready var attack_cooldown := $attack_cooldown
+func _ready() -> void:
+	if not is_in_group("players"):
+		add_to_group("players")
+
+	if is_player2:
+		Global.player2 = self
+		direction = -1
+		sprite1.hide()
+		sprite2.show()
+		sprite = sprite2
+	else:
+		Global.player1 = self
+		direction = 1
+		sprite2.hide()
+		sprite1.show()
+		sprite = sprite1
+
+	if sprite:
+		sprite.flip_h = (direction < 0)
+
+	# Connect timers for both Player 1 and Player 2
+	if cooldown_timer and not cooldown_timer.timeout.is_connected(_on_attack_cooldown_timeout):
+		cooldown_timer.timeout.connect(_on_attack_cooldown_timeout)
+	if anim_timer and not anim_timer.timeout.is_connected(_on_anim_reset_timeout):
+		anim_timer.timeout.connect(_on_anim_reset_timeout)
+	if hit_stun and not hit_stun.timeout.is_connected(_on_hit_stun_timeout):
+		hit_stun.timeout.connect(_on_hit_stun_timeout)
+
+	jumps_remaining = max_jumps
 
 
 func _physics_process(delta: float) -> void:
-	# Add the gravity.
-	if not is_on_floor():
-		velocity += get_gravity() * delta
 	
-	if dash_time_left >0:
-		dash_time_left -= delta
-		if dash_time_left <= 0:
-			is_dashing = false
-			
-	if dash_cooldown_left > 0:
-		dash_cooldown_left -= delta
+	if Global.pause_game:
+		velocity = Vector2.ZERO
+		move_and_slide()
+		return
 		
 	
-	if is_on_floor():
-		double_jump = true
-	# Handle jump.
-	if Input.is_action_just_pressed("ui_up1") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-		double_jump = true
-		#this adds a double jump to the charecter
-	if not is_on_floor() and Input.is_action_just_pressed("ui_up1") and double_jump == true:
-			velocity.y = JUMP_VELOCITY
-			double_jump = false
-			
-	# adding an attack
-	#??????????????????????????????????????????????????????????????????????
 	
-	
-	if Input.is_action_just_pressed("ui_right1"):
-		if attack_timer.time_left > 0 and last_tap_direction == 1:
-			attack_timer.stop()
-			attack()
-		else:
-			attack_timer.start()
-			last_tap_direction = 1
-			
-	elif Input.is_action_just_pressed("ui_left1"):
-		if attack_timer.time_left > 0 and last_tap_direction == -1:
-			attack_timer.stop()
-			attack()
-		else:
-			attack_timer.start()
-			last_tap_direction = -1
-			
-			
-		
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var input_direction := Input.get_axis("ui_left1", "ui_right1")  
-	
-	if input_direction != 0 and not is_dashing and knockback_time_left <= 0:
-		direction = int(sign(input_direction))
-		
 	if is_dashing:
-		velocity.x = DASH_SPEED * direction
-		
-	elif knockback_time_left >0:
-		knockback_time_left = max(knockback_time_left - delta, 0.0)
-		
+		dash_timer -= delta
+		velocity.x = dash_speed * direction
+		_check_dash_hit()
+		if dash_timer <= 0.0:
+			is_dashing = false
+			can_move = true
 	else:
-		if input_direction !=0:
-			velocity.x = input_direction * SPEED
-		else:
-			velocity.x = move_toward(velocity.x, 0, SPEED)
-			
+		var axis := _get_move_axis()
+		if can_move:
+			velocity.x += axis * move_speed * delta
+			velocity.x = clampf(velocity.x, -max_run_speed, max_run_speed)
+			if absf(axis) < 0.05:
+				velocity.x /= friction
+			face_movement_direction(axis)
+			try_jump()
+
+		try_dash_attack()
+
+	if not is_on_floor():
+		velocity.y += gravity * delta
+	else:
+		velocity.y /= air_friction
+		jumps_remaining = max_jumps
 
 	move_and_slide()
-#this sets up the method for the player allowing me to do stuff with player 1 specifically more easily.
-func player1():
-	pass
-	
-	
-func _on_attack_timer_timeout() -> void:
-	pass # Replace with function body.
-	
-func _on_attack_cooldown_timeout() -> void:
-	is_dashing = false
+	update_animation()
 
 
+func _get_move_axis() -> float:
+	if is_player2:
+		var left := 1.0 if Input.is_key_pressed(KEY_LEFT) else 0.0
+		var right := 1.0 if Input.is_key_pressed(KEY_RIGHT) else 0.0
+		return right - left
+	else:
+		var left := 1.0 if Input.is_key_pressed(KEY_A) else 0.0
+		var right := 1.0 if Input.is_key_pressed(KEY_D) else 0.0
+		return right - left
 
 
-func attack():
-	if dash_cooldown_left > 0:
+func _wants_jump() -> bool:
+	var key_down := Input.is_key_pressed(KEY_UP) if is_player2 else Input.is_key_pressed(KEY_W)
+	var pressed_now := key_down and not _prev_jump_key_pressed
+	_prev_jump_key_pressed = key_down
+	return pressed_now
+
+
+func try_jump() -> void:
+	if can_move and jumps_remaining > 0 and _wants_jump():
+		velocity.y = -jump_velocity
+		jumps_remaining -= 1
+
+
+func _wants_dash_attack() -> bool:
+	if is_player2:
+		return Input.is_key_pressed(KEY_DOWN)
+	return Input.is_key_pressed(KEY_S)
+
+
+func face_movement_direction(axis: float) -> void:
+	if sprite == null:
 		return
-	
-	is_dashing = true
-	has_hit_this_dash = false
-	
-	dash_time_left = DASH_DURATION
-	dash_cooldown_left = DASH_COOLDOWN
-	
-	velocity.x = DASH_SPEED * direction
-	velocity.y = 0
-	
-	print("player-1 dash")
-	
-	
+
+	if absf(axis) > 0.05:
+		direction = -1 if axis < 0.0 else 1
+	elif absf(velocity.x) > 40.0:
+		direction = -1 if velocity.x < 0.0 else 1
+
+	sprite.flip_h = (direction < 0)
+
+
+func try_dash_attack() -> void:
+	if _wants_dash_attack() and can_attack and can_move:
+		can_attack = false
+		can_move = false
+		is_dashing = true
+		_has_hit_this_dash = false
+		dash_timer = dash_duration
+		velocity.x = dash_speed * direction
+		if sprite.sprite_frames and sprite.sprite_frames.has_animation("attack"):
+			sprite.play("attack")
+		if cooldown_timer:
+			cooldown_timer.start()
+
+
+func _check_dash_hit() -> void:
+	if _has_hit_this_dash:
+		return
+	if is_instance_valid(target_player) and target_player.has_method("get_attacked"):
+		_has_hit_this_dash = true
+		target_player.get_attacked(self)
+
+
+func update_animation() -> void:
+	if sprite == null or sprite.sprite_frames == null:
+		return
+	if sprite.animation in ["attack", "hit"] and sprite.is_playing():
+		return
+
+	if absf(velocity.x) > 30.0 and sprite.sprite_frames.has_animation("movement"):
+		if sprite.animation != "movement" or not sprite.is_playing():
+			sprite.play("movement")
+	elif sprite.sprite_frames.has_animation("idle"):
+		if sprite.animation != "idle" or not sprite.is_playing():
+			sprite.play("idle")
+
+
+func get_attacked(body) -> void:
+	damage += 5
+	Global.health_change.emit(is_player2, damage)
+
+	var knock_dir := direction
+	if body != null and "direction" in body:
+		knock_dir = body.direction
+
+	is_dashing = false
+	velocity = Vector2(base_knockback * damage * knock_dir, -base_knockback_up * damage)
+
+	if sprite.sprite_frames and sprite.sprite_frames.has_animation("hit"):
+		sprite.play("hit")
+	if anim_timer:
+		anim_timer.start()
+	if hit_stun:
+		hit_stun.start()
+
+	can_move = false
+	can_attack = false
+
+
+func reset_damage() -> void:
+	damage = 0
+	velocity = Vector2.ZERO
+	is_dashing = false
+	can_move = true
+	can_attack = true
+	jumps_remaining = max_jumps
+	Global.health_change.emit(is_player2, damage)
 	
 
-func _on_attack_area_body_entered(body: Node2D) -> void:
-	if body.has_method("player2") and is_dashing and not has_hit_this_dash:
-		has_hit_this_dash = true
-		in_attack_area = true
-		
-		var knockback_direction = sign(body.global_position.x - global_position.x)
-		
-		if knockback_direction == 0:
-			knockback_direction = direction
-		
-		body.velocity.x = KNOCKBACK * direction
-		body.velocity.y = -300
-		body.knockback_time_left = 0.25
-			
-	print("player 2 has been hit!")
 
-func _on_attack_area_body_exited(body: Node2D) -> void:
-	if body.has_method("player2"):
-		in_attack_area = false
-		print("player2 out of area")
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body.is_in_group("players") and body != self:
+		target_player = body
+
+
+func _on_area_2d_body_exited(body: Node2D) -> void:
+	if body == target_player:
+		target_player = null
+
+
+func _on_anim_reset_timeout() -> void:
+	can_move = true
+
+
+func _on_hit_stun_timeout() -> void:
+	can_move = true
+	can_attack = true
+
+
+func _on_attack_cooldown_timeout() -> void:
+	can_attack = true

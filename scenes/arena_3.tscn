@@ -1,0 +1,190 @@
+[gd_scene format=3 uid="uid://cjikf1uij2m3q"]
+
+[ext_resource type="Script" uid="uid://bqi18wsygahyi" path="res://scripts/arena_3.gd" id="1_v1i8d"]
+[ext_resource type="Texture2D" uid="uid://bcwabpkjl512c" path="res://art/stage designs/Neon_City.png" id="1_yxi72"]
+[ext_resource type="PackedScene" uid="uid://csgqo5d6cu0lf" path="res://scenes/Player_1.tscn" id="2_21162"]
+[ext_resource type="Texture2D" uid="uid://ng2qktoarpig" path="res://art/stage designs/Neon_City_billboard_platform.png" id="2_b76e6"]
+[ext_resource type="Texture2D" uid="uid://couuwfa2q7j5e" path="res://art/stage designs/Neon_city_hover_platform.png" id="3_v1i8d"]
+[ext_resource type="PackedScene" uid="uid://bh726cjmjpemq" path="res://scenes/canvas_layer.tscn" id="5_nqbbl"]
+[ext_resource type="Script" uid="uid://sue0lqa3ra70" path="res://scripts/score.gd" id="6_0yq51"]
+[ext_resource type="Script" uid="uid://dcocop61p3b8g" path="res://scripts/p_1_score.gd" id="7_21162"]
+[ext_resource type="Script" uid="uid://c2rx6i5h3m4hn" path="res://scripts/player_2_hp.gd" id="9_p46w6"]
+[ext_resource type="Script" uid="uid://b40jal20c3ekp" path="res://scripts/player_1_hp.gd" id="10_0n5p0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(539, 221)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(253, 45)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
+size = Vector2(200, 33)
+
+[node name="Arena_3" type="Node2D" unique_id=692574583]
+scale = Vector2(2.2000673, 2.2000673)
+script = ExtResource("1_v1i8d")
+
+[node name="Player_1" parent="." unique_id=845995244 instance=ExtResource("2_21162")]
+position = Vector2(417, 380)
+scale = Vector2(0.048091855, 0.0492969)
+
+[node name="Player_2" parent="." unique_id=554239946 instance=ExtResource("2_21162")]
+position = Vector2(814.00006, 398)
+scale = Vector2(0.048091866, 0.049296916)
+is_player2 = true
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=929768506]
+
+[node name="NeonCity" type="Sprite2D" parent="StaticBody2D" unique_id=267651492]
+z_index = -1
+position = Vector2(574.59784, 326.12045)
+scale = Vector2(0.59958106, 0.59958106)
+texture = ExtResource("1_yxi72")
+
+[node name="NeonCityBillboardPlatform" type="Sprite2D" parent="StaticBody2D" unique_id=1132603159]
+position = Vector2(608, 478.94708)
+scale = Vector2(0.3165687, 0.3165687)
+texture = ExtResource("2_b76e6")
+
+[node name="NeonCityHoverPlatform" type="Sprite2D" parent="StaticBody2D" unique_id=1123857092]
+position = Vector2(1030.0001, 330.00003)
+scale = Vector2(0.23590167, 0.23590167)
+texture = ExtResource("3_v1i8d")
+
+[node name="NeonCityHoverPlatform2" type="Sprite2D" parent="StaticBody2D" unique_id=1230013581]
+position = Vector2(197, 378.00003)
+scale = Vector2(0.29814819, 0.29814816)
+texture = ExtResource("3_v1i8d")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1067735470]
+position = Vector2(618.5, 516.5)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=351863417]
+position = Vector2(176.5, 347.5)
+shape = SubResource("RectangleShape2D_yf5fn")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=515361005]
+position = Vector2(1014, 306.5)
+shape = SubResource("RectangleShape2D_57qmd")
+
+[node name="death_area" type="Area2D" parent="." unique_id=563189581]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="death_area" unique_id=1363996984]
+polygon = PackedVector2Array(-254, -142, -247, 907, 1324, 890, 1338, -184, -216, -142, -609, -462, 1682, -440, 1682, 1227, -660, 1217, -647, -453, -264, -346, -222, -142)
+
+[node name="Control" type="Control" parent="." unique_id=2106089636]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="pause_screen" parent="Control" unique_id=1104834784 instance=ExtResource("5_nqbbl")]
+visible = false
+
+[node name="Polygon2D" type="Polygon2D" parent="Control" unique_id=2038872789]
+
+[node name="Label" type="Label" parent="Control" unique_id=1445320636]
+layout_mode = 0
+offset_left = 515.0
+offset_top = 16.0
+offset_right = 640.0
+offset_bottom = 76.0
+theme_override_font_sizes/font_size = 40
+text = "PAUSE"
+metadata/_edit_use_anchors_ = true
+
+[node name="pause_button" type="Button" parent="Control" unique_id=1528312325]
+layout_mode = 0
+offset_left = 516.0
+offset_top = 16.0
+offset_right = 641.0
+offset_bottom = 76.0
+metadata/_edit_use_anchors_ = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=363692742]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1939355296]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(2.2000673, 2.2000673)
+metadata/_edit_use_anchors_ = true
+
+[node name="P2_score" type="Label" parent="CanvasLayer/Control" unique_id=971492977]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -7.922979
+anchor_top = 0.068179704
+anchor_right = -7.9229765
+anchor_bottom = 0.068179704
+offset_left = 646.0
+offset_right = 1131.0
+offset_bottom = 86.0
+scale = Vector2(0.39556175, 0.39556175)
+theme_override_colors/font_color = Color(0.6784314, 0, 0, 1)
+theme_override_font_sizes/font_size = 62
+text = "Player 2 score: 0"
+script = ExtResource("6_0yq51")
+metadata/_edit_use_anchors_ = true
+
+[node name="P1_score" type="Label" parent="CanvasLayer/Control" unique_id=361332483]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.53182024
+anchor_top = 0.06817973
+anchor_right = 6.96818
+anchor_bottom = 1.6431797
+offset_left = 24.0
+offset_right = 209.0
+offset_bottom = 23.0
+scale = Vector2(0.3955617, 0.3955617)
+theme_override_colors/font_color = Color(3.3691526e-07, 0.24573734, 0.6545468, 1)
+theme_override_font_sizes/font_size = 62
+text = "Player 1 score: 0"
+script = ExtResource("7_21162")
+metadata/_edit_use_anchors_ = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=325396918]
+position = Vector2(573.6191, 320.89926)
+scale = Vector2(1316.9977, -889.622)
+zoom = Vector2(0.455, 0.46)
+
+[node name="player_hp2" type="CanvasLayer" parent="." unique_id=2117105176]
+
+[node name="Control" type="Control" parent="player_hp2" unique_id=1512330577]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="player2_hp" type="Label" parent="player_hp2/Control" unique_id=592006132]
+layout_mode = 0
+offset_left = 903.0
+offset_top = 66.0
+offset_right = 1148.0
+offset_bottom = 168.0
+theme_override_colors/font_color = Color(0.6784314, 0, 0, 1)
+theme_override_font_sizes/font_size = 74
+text = "0%"
+script = ExtResource("9_p46w6")
+metadata/_edit_use_anchors_ = true
+
+[node name="player1_hp" type="Label" parent="player_hp2/Control" unique_id=1305657206]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 66.0
+offset_right = 269.0
+offset_bottom = 168.0
+theme_override_colors/font_color = Color(0, 0.24705882, 0.654902, 1)
+theme_override_font_sizes/font_size = 74
+text = "0%"
+script = ExtResource("10_0n5p0")
+metadata/_edit_use_anchors_ = true
+
+[connection signal="body_entered" from="death_area" to="." method="_on_death_area_body_entered"]
+[connection signal="body_exited" from="death_area" to="." method="_on_death_area_body_exited"]
+[connection signal="pressed" from="Control/pause_button" to="." method="_on_pause_button_pressed"]

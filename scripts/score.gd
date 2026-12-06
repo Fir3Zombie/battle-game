@@ -7,12 +7,12 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	self.text = str("Player 1 score: ", Global.P1_score)
-
-
+func _process(_delta: float) -> void:
+	self.text = str("player 2 score: ", Global.p2_score)
 
 func _on_death_area_body_entered(body: Node2D) -> void:
-	if body.has_method("player2"):
-		Global.P1_score += 1
+	if body.has_method("player1"):
+		Global.P2_score += 1
 		
+
+	

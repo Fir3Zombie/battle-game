@@ -2,11 +2,13 @@
 
 [ext_resource type="Script" uid="uid://c2ju8x1h67tp8" path="res://scripts/arena_1.gd" id="1_bjmih"]
 [ext_resource type="PackedScene" uid="uid://csgqo5d6cu0lf" path="res://scenes/Player_1.tscn" id="2_bjmih"]
-[ext_resource type="PackedScene" uid="uid://d4rdjlxtskqr" path="res://scenes/player_2.tscn" id="3_lpkxs"]
 [ext_resource type="Texture2D" uid="uid://bhyrp601qcrry" path="res://art/stage designs/platform.png" id="4_s2xxs"]
-[ext_resource type="Script" uid="uid://sue0lqa3ra70" path="res://scenes/score.gd" id="5_s2xxs"]
-[ext_resource type="Script" uid="uid://cswf75f2q1yqb" path="res://scripts/score.gd" id="6_oy6g2"]
+[ext_resource type="Script" uid="uid://dcocop61p3b8g" path="res://scripts/p_1_score.gd" id="6_j4nb0"]
+[ext_resource type="Script" uid="uid://sue0lqa3ra70" path="res://scripts/score.gd" id="6_oy6g2"]
 [ext_resource type="Texture2D" uid="uid://be2qiw7m7q6m7" path="res://art/stage designs/background.png" id="7_oy6g2"]
+[ext_resource type="PackedScene" uid="uid://bh726cjmjpemq" path="res://scenes/canvas_layer.tscn" id="8_j4nb0"]
+[ext_resource type="Script" uid="uid://c2rx6i5h3m4hn" path="res://scripts/player_2_hp.gd" id="8_lu55p"]
+[ext_resource type="Script" uid="uid://b40jal20c3ekp" path="res://scripts/player_1_hp.gd" id="9_yr3qm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(1116, 128)
@@ -30,16 +32,24 @@ size = Vector2(38, 275)
 size = Vector2(32, 200)
 
 [node name="Arena_1" type="Node2D" unique_id=1516381113]
-position = Vector2(593, 256)
+position = Vector2(1258, 534)
+scale = Vector2(2.127143, 2.127143)
 script = ExtResource("1_bjmih")
 
-[node name="Player_1" parent="." unique_id=845995244 instance=ExtResource("2_bjmih")]
-position = Vector2(-137, 16)
-scale = Vector2(0.18363674, 0.18823813)
+[node name="Background" type="Sprite2D" parent="." unique_id=1915339889]
+z_index = -2
+position = Vector2(-12.333313, 75.25)
+scale = Vector2(0.6032408, 0.6032408)
+texture = ExtResource("7_oy6g2")
 
-[node name="Player_2" parent="." unique_id=856169693 instance=ExtResource("3_lpkxs")]
-position = Vector2(134, 16)
-scale = Vector2(0.1839015, 0.18850955)
+[node name="Player_1" parent="." unique_id=845995244 instance=ExtResource("2_bjmih")]
+position = Vector2(-161.71973, 2.821289)
+scale = Vector2(0.05000052, 0.05125338)
+
+[node name="Player_2" parent="." unique_id=55309276 instance=ExtResource("2_bjmih")]
+position = Vector2(120.28027, 2.821289)
+scale = Vector2(0.05000052, 0.05125338)
+is_player2 = true
 
 [node name="floor_collision" type="StaticBody2D" parent="." unique_id=207780487]
 position = Vector2(-459.99997, 368)
@@ -122,41 +132,126 @@ shape = SubResource("RectangleShape2D_p1u0y")
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="death_area" unique_id=98512293]
 polygon = PackedVector2Array(578, -256, 578, 20, 939, 23, 943, 752, -1004, 747, -995, -259, -569, -257, -568, -521, 578, -518, 578, -256, 1771, -286, 1708, -1276, 596, -1240, -743, -1258, -1718, -1232, -2125, -1239, -2037, 440, -2066, 1040, -2059, 1846, 1808, 1801, 1801, 1135, 1814, 855, 1796, 120, 1768, -285, 847, -273, 712, -237)
 
+[node name="Control" type="Control" parent="." unique_id=2095564724]
+z_index = 2
+layout_mode = 3
+anchors_preset = 0
+offset_left = 3.0
+offset_top = 4.0
+offset_right = 43.0
+offset_bottom = 44.0
+metadata/_edit_use_anchors_ = true
+
+[node name="pause_screen" parent="Control" unique_id=1104834784 instance=ExtResource("8_j4nb0")]
+visible = false
+
+[node name="Polygon2D" type="Polygon2D" parent="Control" unique_id=123501401]
+color = Color(0, 0, 0, 0)
+polygon = PackedVector2Array(-81, -248, -81, -188, 45, -188, 45, -248)
+
+[node name="Label" type="Label" parent="Control" unique_id=2064757170]
+layout_mode = 0
+offset_left = -81.0
+offset_top = -248.0
+offset_right = 44.0
+offset_bottom = -188.0
+theme_override_font_sizes/font_size = 40
+text = "PAUSE"
+metadata/_edit_use_anchors_ = true
+
+[node name="pause_button" type="Button" parent="Control" unique_id=636332791]
+layout_mode = 0
+offset_left = -80.0
+offset_top = -248.0
+offset_right = 45.0
+offset_bottom = -188.0
+metadata/_edit_use_anchors_ = true
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=121594385]
 
 [node name="Control" type="Control" parent="CanvasLayer" unique_id=1439342160]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 665.0
+offset_top = 278.0
+offset_right = 705.0
+offset_bottom = 318.0
+scale = Vector2(2.127143, 2.127143)
+metadata/_edit_use_anchors_ = true
 
 [node name="P2_score" type="Label" parent="CanvasLayer/Control" unique_id=1214916413]
-layout_mode = 0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -15.421321
+anchor_top = -3.290799
+anchor_right = -15.421318
+anchor_bottom = -3.290799
 offset_left = 646.0
 offset_right = 1131.0
 offset_bottom = 86.0
+scale = Vector2(0.41424936, 0.41424936)
 theme_override_colors/font_color = Color(0.6784314, 0, 0, 1)
 theme_override_font_sizes/font_size = 62
 text = "Player 2 score: 0"
-script = ExtResource("5_s2xxs")
+script = ExtResource("6_oy6g2")
+metadata/_edit_use_anchors_ = true
 
 [node name="P1_score" type="Label" parent="CanvasLayer/Control" unique_id=666571382]
-layout_mode = 0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -7.804499
+anchor_top = -3.279044
+anchor_right = -0.30449906
+anchor_bottom = -1.704044
 offset_left = 24.0
 offset_right = 209.0
 offset_bottom = 23.0
+scale = Vector2(0.41424945, 0.41424945)
 theme_override_colors/font_color = Color(3.3691526e-07, 0.24573734, 0.6545468, 1)
 theme_override_font_sizes/font_size = 62
 text = "Player 1 score: 0"
-script = ExtResource("6_oy6g2")
+script = ExtResource("6_j4nb0")
+metadata/_edit_use_anchors_ = true
 
-[node name="Background" type="Sprite2D" parent="." unique_id=1915339889]
-z_index = -2
-position = Vector2(-12.333305, 75.250015)
-scale = Vector2(0.6032408, 0.6032408)
-texture = ExtResource("7_oy6g2")
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2113106702]
+position = Vector2(-11.282635, 72.86771)
+zoom = Vector2(0.467, 0.468)
+
+[node name="player_hp" type="CanvasLayer" parent="." unique_id=790825565]
+
+[node name="Control" type="Control" parent="player_hp" unique_id=1462275419]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="player2_hp" type="Label" parent="player_hp/Control" unique_id=2067944596]
+layout_mode = 0
+offset_left = 903.0
+offset_top = 66.0
+offset_right = 1148.0
+offset_bottom = 168.0
+theme_override_colors/font_color = Color(0.6784314, 0, 0, 1)
+theme_override_font_sizes/font_size = 74
+text = "0%"
+script = ExtResource("8_lu55p")
+metadata/_edit_use_anchors_ = true
+
+[node name="player1_hp" type="Label" parent="player_hp/Control" unique_id=1956367415]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 66.0
+offset_right = 269.0
+offset_bottom = 168.0
+theme_override_colors/font_color = Color(0, 0.24705882, 0.654902, 1)
+theme_override_font_sizes/font_size = 74
+text = "0%"
+script = ExtResource("9_yr3qm")
+metadata/_edit_use_anchors_ = true
 
 [connection signal="body_entered" from="death_area" to="." method="_on_death_area_body_entered"]
 [connection signal="body_entered" from="death_area" to="CanvasLayer/Control/P2_score" method="_on_death_area_body_entered"]
 [connection signal="body_entered" from="death_area" to="CanvasLayer/Control/P1_score" method="_on_death_area_body_entered"]
 [connection signal="body_exited" from="death_area" to="." method="_on_death_area_body_exited"]
+[connection signal="pressed" from="Control/pause_button" to="." method="_on_pause_button_pressed"]

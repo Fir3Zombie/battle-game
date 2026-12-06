@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://dd0jn2aeucwma"]
+
+[ext_resource type="Script" uid="uid://c2ju8x1h67tp8" path="res://scripts/arena_1.gd" id="1_5j1hc"]
+[ext_resource type="Texture2D" uid="uid://bhyrp601qcrry" path="res://art/stage designs/platform.png" id="2_bviah"]
+[ext_resource type="Texture2D" uid="uid://be2qiw7m7q6m7" path="res://art/stage designs/background.png" id="3_11u5q"]
+[ext_resource type="Texture2D" uid="uid://chf7aj3afdfql" path="res://art/stage designs/mini platform.png" id="4_kgjtm"]
+[ext_resource type="Texture2D" uid="uid://cfnrqvm4v6ynv" path="res://art/stage designs/second arena.png" id="5_komhu"]
+[ext_resource type="Texture2D" uid="uid://ct8ndfwcs4k8h" path="res://art/stage designs/island background.png" id="6_6goli"]
+[ext_resource type="Texture2D" uid="uid://bcwabpkjl512c" path="res://art/stage designs/Neon_City.png" id="7_fi3sm"]
+[ext_resource type="Texture2D" uid="uid://ng2qktoarpig" path="res://art/stage designs/Neon_City_billboard_platform.png" id="8_u4bo6"]
+[ext_resource type="Texture2D" uid="uid://couuwfa2q7j5e" path="res://art/stage designs/Neon_city_hover_platform.png" id="9_0yjrc"]
+
+[node name="Arena_1" type="Node2D" unique_id=1516381113]
+position = Vector2(1238, 318)
+script = ExtResource("1_5j1hc")
+
+[node name="MiniPlatform" type="Sprite2D" parent="." unique_id=1185029717]
+position = Vector2(1599.8889, 72)
+scale = Vector2(0.28425926, 0.28425926)
+texture = ExtResource("4_kgjtm")
+
+[node name="SecondArena" type="Sprite2D" parent="." unique_id=1517946009]
+position = Vector2(1116, 225.50003)
+scale = Vector2(0.5694445, 0.5694445)
+texture = ExtResource("5_komhu")
+
+[node name="MiniPlatform2" type="Sprite2D" parent="." unique_id=1194905233]
+position = Vector2(682.84814, 19.727112)
+scale = Vector2(0.34671685, 0.34671688)
+texture = ExtResource("4_kgjtm")
+
+[node name="IslandBackground" type="Sprite2D" parent="." unique_id=1915792501]
+z_index = -1
+position = Vector2(1131.8889, 95.25)
+scale = Vector2(0.6023147, 0.60231483)
+texture = ExtResource("6_6goli")
+
+[node name="floor_collision" type="StaticBody2D" parent="." unique_id=54638857]
+position = Vector2(-459.99997, 368)
+scale = Vector2(0.21142377, 0.21142377)
+
+[node name="Background" type="Sprite2D" parent="floor_collision" unique_id=1915339889]
+z_index = -2
+position = Vector2(14243.481, 3126.219)
+scale = Vector2(2.8532305, 2.8773181)
+texture = ExtResource("3_11u5q")
+
+[node name="Icon3" type="Sprite2D" parent="floor_collision" unique_id=271274796]
+position = Vector2(12367.313, 3563.7292)
+scale = Vector2(1.0371153, 0.3722557)
+texture = ExtResource("2_bviah")
+
+[node name="Icon4" type="Sprite2D" parent="floor_collision" unique_id=1359089313]
+position = Vector2(15992.733, 3646.5015)
+scale = Vector2(1.288388, 0.32846114)
+texture = ExtResource("2_bviah")
+
+[node name="Icon5" type="Sprite2D" parent="floor_collision" unique_id=271080703]
+position = Vector2(14415.332, 3047.623)
+scale = Vector2(1.9362769, 0.4894754)
+texture = ExtResource("2_bviah")
+
+[node name="Icon6" type="Sprite2D" parent="floor_collision" unique_id=1661811325]
+position = Vector2(16956.115, 2179.1707)
+rotation = -1.5707964
+scale = Vector2(0.8805797, 0.38367096)
+texture = ExtResource("2_bviah")
+
+[node name="Icon7" type="Sprite2D" parent="floor_collision" unique_id=1579203369]
+position = Vector2(11538.957, 1993.7947)
+rotation = -1.5707964
+scale = Vector2(0.6394597, 0.34694108)
+texture = ExtResource("2_bviah")
+
+[node name="Icon2" type="Sprite2D" parent="floor_collision" unique_id=1035716560]
+position = Vector2(14495.739, 4247.191)
+scale = Vector2(1.6061738, 0.3897734)
+texture = ExtResource("2_bviah")
+
+[node name="Icon" type="Sprite2D" parent="floor_collision" unique_id=1625936216]
+position = Vector2(12133.186, 4528.616)
+scale = Vector2(0.7513543, 0.2802865)
+texture = ExtResource("2_bviah")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=101145909]
+position = Vector2(46, 1314)
+
+[node name="NeonCity" type="Sprite2D" parent="StaticBody2D" unique_id=1902472808]
+z_index = -1
+position = Vector2(574.59784, 326.12045)
+scale = Vector2(0.59958106, 0.59958106)
+texture = ExtResource("7_fi3sm")
+
+[node name="NeonCityBillboardPlatform" type="Sprite2D" parent="StaticBody2D" unique_id=475402638]
+position = Vector2(608, 478.94708)
+scale = Vector2(0.3165687, 0.3165687)
+texture = ExtResource("8_u4bo6")
+
+[node name="NeonCityHoverPlatform" type="Sprite2D" parent="StaticBody2D" unique_id=387048828]
+position = Vector2(1030.0001, 330.00003)
+scale = Vector2(0.23590167, 0.23590167)
+texture = ExtResource("9_0yjrc")
+
+[node name="NeonCityHoverPlatform2" type="Sprite2D" parent="StaticBody2D" unique_id=1404684879]
+position = Vector2(197, 378.00003)
+scale = Vector2(0.29814819, 0.29814816)
+texture = ExtResource("9_0yjrc")

@@ -1,13 +1,15 @@
 [gd_scene format=3 uid="uid://dv3js6cufgu0w"]
 
-[ext_resource type="Script" uid="uid://dsm6tvato72xc" path="res://scenes/arena_2.gd" id="1_43yqm"]
+[ext_resource type="Script" uid="uid://dsm6tvato72xc" path="res://scripts/arena_2.gd" id="1_43yqm"]
 [ext_resource type="Texture2D" uid="uid://chf7aj3afdfql" path="res://art/stage designs/mini platform.png" id="2_hygv8"]
 [ext_resource type="Texture2D" uid="uid://cfnrqvm4v6ynv" path="res://art/stage designs/second arena.png" id="3_mvtq5"]
 [ext_resource type="PackedScene" uid="uid://csgqo5d6cu0lf" path="res://scenes/Player_1.tscn" id="4_mvtq5"]
-[ext_resource type="PackedScene" uid="uid://d4rdjlxtskqr" path="res://scenes/player_2.tscn" id="5_oc1wb"]
-[ext_resource type="Script" uid="uid://sue0lqa3ra70" path="res://scenes/score.gd" id="6_24xsw"]
-[ext_resource type="Script" uid="uid://cswf75f2q1yqb" path="res://scripts/score.gd" id="7_mk7gu"]
+[ext_resource type="Script" uid="uid://sue0lqa3ra70" path="res://scripts/score.gd" id="7_mk7gu"]
 [ext_resource type="Texture2D" uid="uid://ct8ndfwcs4k8h" path="res://art/stage designs/island background.png" id="8_24xsw"]
+[ext_resource type="Script" uid="uid://dcocop61p3b8g" path="res://scripts/p_1_score.gd" id="8_mk7gu"]
+[ext_resource type="PackedScene" uid="uid://bh726cjmjpemq" path="res://scenes/canvas_layer.tscn" id="9_mk7gu"]
+[ext_resource type="Script" uid="uid://c2rx6i5h3m4hn" path="res://scripts/player_2_hp.gd" id="9_voigd"]
+[ext_resource type="Script" uid="uid://b40jal20c3ekp" path="res://scripts/player_1_hp.gd" id="10_bl14g"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
 size = Vector2(223, 38)
@@ -16,6 +18,7 @@ size = Vector2(223, 38)
 size = Vector2(184.5, 30)
 
 [node name="arena_2" type="Node2D" unique_id=6243201]
+scale = Vector2(2.2479699, 2.2479699)
 script = ExtResource("1_43yqm")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1906039014]
@@ -31,12 +34,12 @@ scale = Vector2(0.5694445, 0.5694445)
 texture = ExtResource("3_mvtq5")
 
 [node name="MiniPlatform2" type="Sprite2D" parent="StaticBody2D" unique_id=1350094236]
-position = Vector2(130.84818, 249.22711)
+position = Vector2(130.84818, 297.10403)
 scale = Vector2(0.34671685, 0.34671688)
 texture = ExtResource("2_hygv8")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=2138026530]
-position = Vector2(119.64072, 258)
+position = Vector2(119.64072, 305.87692)
 shape = SubResource("RectangleShape2D_yf5fn")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1261386176]
@@ -53,12 +56,13 @@ scale = Vector2(0.6023147, 0.60231483)
 texture = ExtResource("8_24xsw")
 
 [node name="Player_1" parent="." unique_id=845995244 instance=ExtResource("4_mvtq5")]
-position = Vector2(469.99997, 344)
-scale = Vector2(0.22484384, 0.23047778)
+position = Vector2(392, 365.66327)
+scale = Vector2(0.04693809, 0.04811423)
 
-[node name="Player_2" parent="." unique_id=1638035357 instance=ExtResource("5_oc1wb")]
-position = Vector2(821, 355)
-scale = Vector2(0.22639994, 0.23207286)
+[node name="Player_2" parent="." unique_id=1702775445 instance=ExtResource("4_mvtq5")]
+position = Vector2(789.00006, 373.87665)
+scale = Vector2(0.0469381, 0.048114236)
+is_player2 = true
 
 [node name="death_area" type="Area2D" parent="." unique_id=1665495506]
 position = Vector2(821, 355)
@@ -84,7 +88,7 @@ offset_bottom = 86.0
 theme_override_colors/font_color = Color(0.6784314, 0, 0, 1)
 theme_override_font_sizes/font_size = 62
 text = "Player 2 score: 0"
-script = ExtResource("6_24xsw")
+script = ExtResource("7_mk7gu")
 metadata/_edit_use_anchors_ = true
 
 [node name="P1_score" type="Label" parent="CanvasLayer/Control" unique_id=1274445413]
@@ -92,18 +96,83 @@ layout_mode = 0
 offset_left = 24.0
 offset_right = 209.0
 offset_bottom = 23.0
-theme_override_colors/font_color = Color(3.3691526e-07, 0.24573734, 0.6545468, 1)
+theme_override_colors/font_color = Color(0, 0.24705882, 0.654902, 1)
 theme_override_font_sizes/font_size = 62
 text = "Player 1 score: 0"
-script = ExtResource("7_mk7gu")
+script = ExtResource("8_mk7gu")
 metadata/_edit_use_anchors_ = true
 
-[node name="Polygon2D" type="Polygon2D" parent="." unique_id=48732360]
-z_index = -1
-color = Color(1, 1, 1, 0.11372549)
-polygon = PackedVector2Array(-85, -61, -90, 668, 1224, 674, 1208, -123)
+[node name="Control2" type="Control" parent="." unique_id=1843075285]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="pause_screen" parent="Control2" unique_id=1104834784 instance=ExtResource("9_mk7gu")]
+
+[node name="Polygon2D" type="Polygon2D" parent="Control2" unique_id=1191065211]
+position = Vector2(596, 264)
+color = Color(0, 0, 0, 0)
+polygon = PackedVector2Array(-81, -248, -81, -188, 45, -188, 45, -248)
+
+[node name="Label" type="Label" parent="Control2" unique_id=985027735]
+layout_mode = 0
+offset_left = 515.0
+offset_top = 16.0
+offset_right = 640.0
+offset_bottom = 76.0
+theme_override_font_sizes/font_size = 40
+text = "PAUSE"
+metadata/_edit_use_anchors_ = true
+
+[node name="pause_button" type="Button" parent="Control2" unique_id=1132621737]
+layout_mode = 0
+offset_left = 516.0
+offset_top = 16.0
+offset_right = 641.0
+offset_bottom = 76.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=234661726]
+position = Vector2(580.5239, 322.9582)
+zoom = Vector2(0.443, 0.444)
+
+[node name="player_hp2" type="CanvasLayer" parent="." unique_id=1050412611]
+
+[node name="Control" type="Control" parent="player_hp2" unique_id=1496575913]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="player2_hp" type="Label" parent="player_hp2/Control" unique_id=2038299894]
+layout_mode = 0
+offset_left = 903.0
+offset_top = 66.0
+offset_right = 1148.0
+offset_bottom = 168.0
+theme_override_colors/font_color = Color(0.6784314, 0, 0, 1)
+theme_override_font_sizes/font_size = 74
+text = "0%"
+script = ExtResource("9_voigd")
+metadata/_edit_use_anchors_ = true
+
+[node name="player1_hp" type="Label" parent="player_hp2/Control" unique_id=57559078]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 66.0
+offset_right = 269.0
+offset_bottom = 168.0
+theme_override_colors/font_color = Color(0, 0.24705882, 0.654902, 1)
+theme_override_font_sizes/font_size = 74
+text = "0%"
+script = ExtResource("10_bl14g")
+metadata/_edit_use_anchors_ = true
 
 [connection signal="body_entered" from="death_area" to="." method="_on_death_area_body_entered"]
 [connection signal="body_entered" from="death_area" to="CanvasLayer/Control/P2_score" method="_on_death_area_body_entered"]
 [connection signal="body_entered" from="death_area" to="CanvasLayer/Control/P1_score" method="_on_death_area_body_entered"]
 [connection signal="body_exited" from="death_area" to="." method="_on_death_area_body_exited"]
+[connection signal="pressed" from="Control2/pause_button" to="." method="_on_pause_button_pressed"]

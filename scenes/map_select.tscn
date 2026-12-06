@@ -1,44 +1,38 @@
 [gd_scene format=3 uid="uid://b68eupnwhv1wx"]
 
-[ext_resource type="Script" uid="uid://x4g00mljxktn" path="res://scenes/map_select.gd" id="1_h1ldm"]
-[ext_resource type="Texture2D" uid="uid://c48pv2sxoqlox" path="res://scenes/ac71f20a-c787-4e67-96f5-b03754731534.png" id="2_nqqve"]
+[ext_resource type="Script" uid="uid://x4g00mljxktn" path="res://scripts/map_select.gd" id="1_h1ldm"]
+[ext_resource type="Texture2D" uid="uid://c48pv2sxoqlox" path="res://art/stage designs/ac71f20a-c787-4e67-96f5-b03754731534.png" id="2_nqqve"]
 [ext_resource type="Texture2D" uid="uid://ct8ndfwcs4k8h" path="res://art/stage designs/island background.png" id="3_5q6ap"]
+[ext_resource type="Texture2D" uid="uid://c111mb567t7uj" path="res://art/stage designs/Screenshot 2026-12-04 220924.png" id="4_1m77x"]
 
 [node name="Map_select" type="Node2D" unique_id=1795224184]
 script = ExtResource("1_h1ldm")
 
 [node name="Construction" type="Sprite2D" parent="." unique_id=1593029319]
-position = Vector2(270, 180)
+position = Vector2(249, 160)
 scale = Vector2(0.33999997, 0.34)
 texture = ExtResource("2_nqqve")
 
-[node name="Polygon2D" type="Polygon2D" parent="Construction" unique_id=1064178679]
-z_index = -1
-position = Vector2(-791.1765, -529.41174)
-scale = Vector2(2.9411767, 2.9411764)
-color = Color(0, 0, 0, 1)
-polygon = PackedVector2Array(36, 32, 36, 324, 506, 324, 506, 32)
-
 [node name="Construction_button" type="Button" parent="." unique_id=1288538744]
-offset_left = 37.0
-offset_top = 32.0
-offset_right = 507.0
-offset_bottom = 324.0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 486.0
+offset_bottom = 304.0
 theme_override_font_sizes/font_size = 16
 keep_pressed_outside = true
 
 [node name="Label" type="Label" parent="." unique_id=1135393611]
-offset_left = 120.0
-offset_top = 30.0
-offset_right = 438.0
-offset_bottom = 72.0
+offset_left = 99.0
+offset_top = 10.0
+offset_right = 417.0
+offset_bottom = 52.0
 theme_override_colors/font_color = Color(0.7262233, 3.4172833e-06, 5.7756904e-07, 1)
 theme_override_font_sizes/font_size = 30
 text = "C O N S T R U C T I O N"
 autowrap_trim_flags = 0
 
 [node name="Island" type="Sprite2D" parent="." unique_id=1202771726]
-position = Vector2(818.5556, 193.75)
+position = Vector2(925, 176)
 scale = Vector2(0.20046295, 0.20046295)
 texture = ExtResource("3_5q6ap")
 
@@ -55,9 +49,37 @@ theme_override_font_sizes/font_size = 16
 keep_pressed_outside = true
 metadata/_edit_use_anchors_ = true
 
-[node name="Polygon2D" type="Polygon2D" parent="Island" unique_id=1936294078]
-z_index = -1
-position = Vector2(-1203.7087, -784.97546)
-scale = Vector2(4.464901, 4.413924)
+[node name="Label" type="Label" parent="Island" unique_id=1718860141]
+offset_left = -526.5591
+offset_top = -816.8592
+offset_right = 611.4409
+offset_bottom = -543.8592
+theme_override_colors/font_color = Color(0, 0.16470589, 1, 1)
+theme_override_font_sizes/font_size = 200
+text = "I S L A N D S"
+metadata/_edit_use_anchors_ = true
+
+[node name="Neon_city" type="Sprite2D" parent="." unique_id=90065981]
+position = Vector2(588.5529, 495.18753)
+scale = Vector2(0.3410327, 0.34103265)
+texture = ExtResource("4_1m77x")
+
+[node name="Label2" type="Label" parent="Neon_city" unique_id=1424397423]
+offset_left = -444.3941
+offset_top = -513.69727
+offset_right = 470.47406
+offset_bottom = -183.69727
+theme_override_colors/font_color = Color(0, 0.86342347, 0.7601165, 1)
+theme_override_font_sizes/font_size = 169
+text = "NEON CITY"
+
+[node name="neon_city_button" type="Button" parent="Neon_city" unique_id=307022940]
+offset_left = -705.366
+offset_top = -472.6454
+offset_right = 699.1911
+offset_bottom = 404.1034
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=307204440]
+z_index = -7
 color = Color(0, 0, 0, 1)
-polygon = PackedVector2Array(37.166443, -4.2482753, 36, 324, 506, 324, 506.00003, 177.55687, 506.99548, -4.2482753)
+polygon = PackedVector2Array(-131, -131, -117, 770, 1112, 718, 1477, 659, 1298, -138, 928, -303)

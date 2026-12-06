@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://bh726cjmjpemq"]
+
+[ext_resource type="Script" uid="uid://bcld76ns2apti" path="res://scripts/pause_screen.gd" id="1_ghj5q"]
+[ext_resource type="Texture2D" uid="uid://dhli6gudim7bq" path="res://art/stage designs/play_button.png" id="2_ek3oe"]
+
+[node name="pause_screen" type="CanvasLayer" unique_id=1104834784]
+layer = 2
+script = ExtResource("1_ghj5q")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=838870809]
+color = Color(0, 0, 0, 0.19215687)
+polygon = PackedVector2Array(-1, -2, 0, 648, 1154, 650, 1154, -2)
+
+[node name="Control" type="Control" parent="." unique_id=409383405]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 650.0
+
+[node name="Polygon2D4" type="Polygon2D" parent="Control" unique_id=1708651030]
+color = Color(0.18039216, 0.18039216, 0.18039216, 0.5137255)
+polygon = PackedVector2Array(188, 15, 188, 128, 985, 128, 985, 15, 887, 16)
+
+[node name="Label" type="Label" parent="Control" unique_id=248749568]
+z_index = 2
+layout_mode = 0
+offset_left = 201.0
+offset_top = -2.0
+offset_right = 963.0
+offset_bottom = 142.0
+theme_override_font_sizes/font_size = 105
+text = "GAME PAUSED!"
+
+[node name="PlayButton" type="Sprite2D" parent="Control" unique_id=1138578891]
+position = Vector2(619.5001, 252)
+scale = Vector2(0.56658703, 0.56658703)
+texture = ExtResource("2_ek3oe")
+
+[node name="play_button" type="Button" parent="Control" unique_id=488131941]
+layout_mode = 0
+offset_left = 415.0
+offset_top = 148.0
+offset_right = 738.0
+offset_bottom = 292.0
+
+[node name="Polygon2D3" type="Polygon2D" parent="Control" unique_id=1640792857]
+position = Vector2(-166.05875, 229.86896)
+scale = Vector2(1.2941176, 0.56551725)
+color = Color(0.19434938, 0.19434923, 0.19434926, 1)
+polygon = PackedVector2Array(415, 147, 415, 292, 738, 292, 738, 147)
+
+[node name="Label2" type="Label" parent="Control" unique_id=670943149]
+layout_mode = 0
+offset_left = 392.0
+offset_top = 313.0
+offset_right = 767.0
+offset_bottom = 396.0
+theme_override_font_sizes/font_size = 60
+text = "Main    Menu"
+
+[node name="main_menu_button" type="Button" parent="Control" unique_id=173395670]
+layout_mode = 0
+offset_left = 371.0
+offset_top = 313.0
+offset_right = 789.0
+offset_bottom = 395.0
+
+[node name="Polygon2D2" type="Polygon2D" parent="Control" unique_id=166705712]
+position = Vector2(-166.05875, 340)
+scale = Vector2(1.2941176, 0.56551725)
+color = Color(0.19434938, 0.19434923, 0.19434926, 1)
+polygon = PackedVector2Array(415, 147, 415, 292, 738, 292, 738, 147)
+
+[node name="Label3" type="Label" parent="Control" unique_id=1037476281]
+layout_mode = 0
+offset_left = 403.0
+offset_top = 420.0
+offset_right = 750.0
+offset_bottom = 503.0
+theme_override_font_sizes/font_size = 60
+text = "Map   Select"
+
+[node name="map_select_button" type="Button" parent="Control" unique_id=1342005382]
+layout_mode = 0
+offset_left = 371.0
+offset_top = 423.0
+offset_right = 789.0
+offset_bottom = 503.0
+
+[connection signal="pressed" from="Control/play_button" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="Control/main_menu_button" to="." method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="Control/map_select_button" to="." method="_on_map_select_button_pressed"]

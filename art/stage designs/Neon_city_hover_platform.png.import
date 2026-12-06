@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c48pv2sxoqlox"
-path="res://.godot/imported/ac71f20a-c787-4e67-96f5-b03754731534.png-d3b7c1436f45e54c0061bad5796cebc6.ctex"
+uid="uid://couuwfa2q7j5e"
+path="res://.godot/imported/Neon_city_hover_platform.png-7fcb17ae3b8de42846e8f4ce05a14953.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/ac71f20a-c787-4e67-96f5-b03754731534.png"
-dest_files=["res://.godot/imported/ac71f20a-c787-4e67-96f5-b03754731534.png-d3b7c1436f45e54c0061bad5796cebc6.ctex"]
+source_file="res://art/stage designs/Neon_city_hover_platform.png"
+dest_files=["res://.godot/imported/Neon_city_hover_platform.png-7fcb17ae3b8de42846e8f4ce05a14953.ctex"]
 
 [params]
 
