@@ -1,10 +1,10 @@
 Player_1 (blue player)
 W,A,D movement
-double tap A or D for a dash/attack
+D to dash attack
 
 Player_2 (red player)
 up arrow, left arrow, right arrow
-double tap left arrow or right arrow for dash/attack
+down arrow to attack
 
 
 all assets and code where made by me
