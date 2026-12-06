@@ -1,10 +1,16 @@
 Player_1 (blue player)
 W,A,D movement
 D to dash attack
+player 1 health and score are blue
+Player 1 is the blue robot:
+<img width="492" height="506" alt="image" src="https://github.com/user-attachments/assets/dd0d75e4-4fe2-492c-bba3-d28b1afd19d1" />
 
 Player_2 (red player)
 up arrow, left arrow, right arrow
 down arrow to attack
+player 2 score and health is red
+Player 2 is the red robot:
+<img width="636" height="450" alt="image" src="https://github.com/user-attachments/assets/f4b19ae4-9d32-4cad-bd90-09428135ceda" />
 
 
 all assets and code where made by me
